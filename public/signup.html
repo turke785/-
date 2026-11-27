@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجّل نشاطك | ملتقى</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{min-height:100%;padding:24px 16px}
+  .wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+  .pitch h1{font-family:var(--f-display);font-size:30px;margin:12px 0 8px;text-wrap:balance}
+  .pitch p{color:var(--muted);max-width:52ch;margin:0 0 16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .box h2{font-family:var(--f-display);font-size:19px;margin:0}
+  .box label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .box input{border:1px solid var(--line);background:var(--sunk);border-radius:9px;padding:9px 11px}
+  .box a{color:var(--accent)}
+  .err{color:var(--danger);font-size:13px;min-height:1em}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pitch">
+    <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="18" cy="7" r="2" fill="var(--accent-ink)" stroke="none"/></svg></div><b style="font-family:var(--f-display);font-size:19px">ملتقى</b></div>
+    <h1>كل رسائل عملائك في مكان واحد، وفريقك يرد من نفس الشاشة</h1>
+    <p>اربط واتساب للأعمال وبريد شركتك وتقييمات فروعك في قوقل خلال دقائق. جرّب <b id="trial">١٤</b> يوم مجاناً بدون بطاقة.</p>
+    <div class="plans" id="plans"></div>
+  </section>
+  <form class="box" id="f">
+    <h2>ابدأ تجربتك المجانية</h2>
+    <label>اسم النشاط التجاري<input id="business" required maxlength="80" placeholder="مثلاً: محمصة دانة"></label>
+    <label>اسمك<input id="name" required maxlength="60"></label>
+    <label>البريد الإلكتروني<input id="email" type="email" required class="ltr" autocomplete="username"></label>
+    <label>كلمة المرور (٨ خانات على الأقل)<input id="password" type="password" minlength="8" required class="ltr" autocomplete="new-password"></label>
+    <div class="err" id="err"></div>
+    <button class="btn primary" type="submit">إنشاء الحساب</button>
+    <p style="margin:0;font-size:13px;color:var(--muted)">عندك حساب؟ <a href="/login.html">سجّل دخول</a></p>
+  </form>
+</div>
+<script>
+fetch('/api/plans').then(r => r.json()).then(d => {
+  document.getElementById('trial').textContent = d.trialDays.toLocaleString('ar-SA');
+  document.getElementById('plans').innerHTML = d.plans.map(p => `<div class="plan"><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('ar-SA')} <small>ريال / شهر</small></div><ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul></div>`).join('');
+});
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = Object.fromEntries(['business', 'name', 'email', 'password'].map(k => [k, document.getElementById(k).value]));
+  const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (r.ok) location.href = '/#connect';
+  else document.getElementById('err').textContent = (await r.json().catch(() => ({}))).error || 'تعذر التسجيل';
+});
+</script>
+</body>
+</html>

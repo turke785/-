@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملتقى | صندوق الرسائل الموحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/moyasar-payment-form@2.3.1/dist/moyasar.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" dir="rtl" data-pane="list">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="18" cy="7" r="2" fill="var(--accent-ink)" stroke="none"/></svg></div>
+      <div><b>ملتقى</b><small id="bizname">صندوق الرسائل الموحد</small></div>
+    </div>
+    <div class="views" role="group" aria-label="العرض">
+      <button aria-pressed="true" data-view="inbox">الصندوق</button>
+      <button aria-pressed="false" data-view="connect">القنوات والإعدادات</button>
+      <button aria-pressed="false" data-view="billing">الاشتراك</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="userbox"><span id="who"></span><button id="logout">خروج</button></div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+  <main class="inbox" id="inbox">
+    <section class="pane listpane" aria-label="المحادثات">
+      <div class="list-head">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" placeholder="ابحث باسم العميل أو نص الرسالة">
+        </div>
+        <div class="chans" id="chans" role="group" aria-label="القناة"></div>
+        <div class="statusbar" id="statusbar" role="group" aria-label="الحالة"></div>
+      </div>
+      <div class="convs" id="convs"></div>
+    </section>
+    <section class="pane thread" id="thread" aria-label="المحادثة">
+      <div class="th-head" id="th-head"></div>
+      <div class="msgs" id="msgs"></div>
+      <div id="composer"></div>
+    </section>
+    <aside class="pane details" id="details" aria-label="بيانات العميل"></aside>
+  </main>
+
+  <main class="connect" id="connect" hidden>
+    <div class="connect-inner" id="connect-inner"></div>
+  </main>
+  <main class="connect" id="billing" hidden>
+    <div class="connect-inner" id="billing-inner"></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/moyasar-payment-form@2.3.1/dist/moyasar.umd.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

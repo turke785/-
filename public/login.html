@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدخول | ملتقى</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{display:grid;place-items:center;min-height:100%;padding:16px}
+  .box{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+  .box h1{font-family:var(--f-display);font-size:22px;margin:0}
+  .box p{margin:0;color:var(--muted);font-size:13px}
+  .box label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .box input{border:1px solid var(--line);background:var(--sunk);border-radius:9px;padding:9px 11px}
+  .box a{color:var(--accent)}
+  .err{color:var(--danger);font-size:13px;min-height:1em}
+</style>
+</head>
+<body>
+<form class="box" id="f">
+  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="18" cy="7" r="2" fill="var(--accent-ink)" stroke="none"/></svg></div><h1>ملتقى</h1></div>
+  <p>واتساب والبريد وتقييمات قوقل في صندوق واحد</p>
+  <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username" class="ltr"></label>
+  <label>كلمة المرور<input id="password" type="password" required autocomplete="current-password" class="ltr"></label>
+  <div class="err" id="err"></div>
+  <button class="btn primary" type="submit">دخول</button>
+  <p>ما عندك حساب؟ <a href="/signup.html">سجّل نشاطك وجرّب مجاناً</a></p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value, password: password.value }) });
+  const d = await r.json().catch(() => ({}));
+  if (r.ok) location.href = d.role === 'super' ? '/admin.html' : '/';
+  else document.getElementById('err').textContent = d.error || 'تعذر الدخول';
+});
+</script>
+</body>
+</html>
