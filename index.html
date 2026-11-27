@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملتقى | صندوق الرسائل الموحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" dir="rtl" data-pane="list" data-view="inbox">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="18" cy="7" r="2" fill="var(--accent-ink)" stroke="none"/></svg></div>
+      <div><b>ملتقى</b><small>محمصة دانة · ٤ فروع</small></div>
+    </div>
+    <div class="views" role="group" aria-label="العرض">
+      <button id="v-inbox" aria-pressed="true" data-view="inbox">الصندوق</button>
+      <button id="v-connect" aria-pressed="false" data-view="connect">القنوات المربوطة</button>
+    </div>
+    <span class="demo">نموذج تجريبي ببيانات أمثلة</span>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main class="inbox" id="inbox">
+    <section class="pane listpane" aria-label="المحادثات">
+      <div class="list-head">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" placeholder="ابحث باسم العميل أو نص الرسالة">
+        </div>
+        <div class="chans" id="chans" role="group" aria-label="القناة"></div>
+        <div class="statusbar" id="statusbar" role="group" aria-label="الحالة"></div>
+      </div>
+      <div class="convs" id="convs"></div>
+    </section>
+
+    <section class="pane thread" id="thread" aria-label="المحادثة"></section>
+
+    <aside class="pane details" id="details" aria-label="بيانات العميل"></aside>
+  </main>
+
+  <main class="connect" id="connect" hidden>
+    <div class="connect-inner">
+      <div>
+        <h2>كل قناة تصب في صندوق واحد، والرد يرجع من نفس القناة</h2>
+        <p class="lead">العميل يكتب في واتساب أو يرسل بريد أو يقيّم فرعك في قوقل. ملتقى يسحب الرسالة، يربطها بملف العميل، ويرجّع ردك عبر القناة اللي جت منها.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="hd"><div class="ic" style="background:var(--wa-weak);color:var(--wa)">ICON_WA</div><div><h3>واتساب للأعمال</h3><span class="ok">متصل</span></div></div>
+          <div class="acct"><span>الرقم</span><span>+966 11 520 7744</span></div>
+          <ul>
+            <li>الربط عبر WhatsApp Business Platform (Cloud API)</li>
+            <li>رد حر خلال ٢٤ ساعة من آخر رسالة للعميل</li>
+            <li>بعد ٢٤ ساعة: قوالب معتمدة من Meta فقط</li>
+            <li>يدعم الصور والملفات والأزرار السريعة</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="hd"><div class="ic" style="background:var(--mail-weak);color:var(--mail)">ICON_MAIL</div><div><h3>البريد الإلكتروني</h3><span class="ok">متصل</span></div></div>
+          <div class="acct"><span>الصندوق</span><span>care@dana-roastery.sa</span></div>
+          <ul>
+            <li>Gmail أو Outlook عبر تسجيل دخول OAuth</li>
+            <li>أو أي بريد عبر IMAP للاستقبال وSMTP للإرسال</li>
+            <li>الرد يحفظ سلسلة الرسائل (Thread) والمرفقات</li>
+            <li>توقيع موحد لكل الفريق</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="hd"><div class="ic" style="background:var(--gmb-weak);color:var(--gmb)">ICON_GMB</div><div><h3>تقييمات قوقل</h3><span class="ok">٤ فروع متصلة</span></div></div>
+          <div class="acct"><span>الحساب</span><span>Google Business Profile</span></div>
+          <ul>
+            <li>سحب التقييمات الجديدة لكل فرع تلقائياً</li>
+            <li>الرد يُنشر علناً باسم النشاط تحت التقييم</li>
+            <li>تنبيه فوري للتقييمات من نجمة إلى نجمتين</li>
+            <li>تعديل الرد أو حذفه من المنصة</li>
+          </ul>
+        </article>
+      </div>
+      <div class="flow" aria-label="مسار الرسائل">
+        <svg viewBox="0 0 760 210" role="img" aria-label="القنوات الثلاث تدخل ملتقى، ثم يوزع على الفريق، والرد يرجع لنفس القناة">
+          <g font-family="IBM Plex Sans Arabic, sans-serif" font-size="13" text-anchor="middle">
+            <rect x="590" y="18" width="150" height="44" rx="10" fill="var(--wa-weak)" stroke="var(--wa)"/><text x="665" y="45" fill="var(--fg)">واتساب</text>
+            <rect x="590" y="83" width="150" height="44" rx="10" fill="var(--mail-weak)" stroke="var(--mail)"/><text x="665" y="110" fill="var(--fg)">البريد</text>
+            <rect x="590" y="148" width="150" height="44" rx="10" fill="var(--gmb-weak)" stroke="var(--gmb)"/><text x="665" y="175" fill="var(--fg)">تقييمات قوقل</text>
+            <rect x="300" y="55" width="180" height="100" rx="14" fill="var(--accent)" stroke="none"/>
+            <text x="390" y="95" fill="var(--accent-ink)" font-size="16" font-weight="700">ملتقى</text>
+            <text x="390" y="118" fill="var(--accent-ink)" font-size="12">توحيد · فرز · توزيع · ردود جاهزة</text>
+            <rect x="20" y="55" width="170" height="100" rx="14" fill="var(--sunk)" stroke="var(--line)"/>
+            <text x="105" y="95" fill="var(--fg)" font-size="14" font-weight="600">فريق خدمة العملاء</text>
+            <text x="105" y="118" fill="var(--muted)" font-size="12">منيرة · ياسر · هيا</text>
+            <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+              <path d="M590 40 C540 40 530 85 480 90"/><path d="M590 105 H480"/><path d="M590 170 C540 170 530 125 480 120"/>
+              <path d="M300 92 H190"/><path d="M190 118 H300" stroke-dasharray="4 4"/>
+            </g>
+            <g fill="var(--muted)"><path d="M480 90 l8 -5 v10z"/><path d="M480 105 l8 -5 v10z"/><path d="M480 120 l8 -5 v10z"/><path d="M190 92 l8 -5 v10z"/><path d="M300 118 l-8 -5 v10z"/></g>
+            <text x="245" y="84" fill="var(--muted)" font-size="11">رسالة واردة</text>
+            <text x="245" y="138" fill="var(--muted)" font-size="11">الرد</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px;font-size:12px;color:var(--muted)">قنوات يمكن إضافتها لاحقاً</h4>
+        <div class="soon"><span class="tag">انستقرام</span><span class="tag">رسائل X</span><span class="tag">نموذج تواصل الموقع</span><span class="tag">سناب شات</span><span class="tag">تقييمات التطبيق</span></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
